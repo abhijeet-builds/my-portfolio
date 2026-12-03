@@ -10,7 +10,7 @@ import {
 /**
  * buildSystemPrompt
  * Constructs a rich system prompt from all constants data.
- * This is injected as context into every Gemini API call so
+ * This is injected as context into every chatbot API call so
  * the chatbot can answer any recruiter question accurately.
  */
 export function buildSystemPrompt() {

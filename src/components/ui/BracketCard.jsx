@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { useCardTilt } from '@hooks/useCardTilt'
 
 /**
@@ -14,7 +14,6 @@ export function BracketCard({ children, className = '', tiltOptions = {}, style 
   const { ref, onMouseMove, onMouseLeave } = useCardTilt(tiltOptions)
 
   // Inject the two extra bracket corner spans (tr + bl)
-  const innerRef = useRef(null)
   useEffect(() => {
     const card = ref.current
     if (!card) return

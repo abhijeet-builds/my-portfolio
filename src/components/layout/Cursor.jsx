@@ -15,7 +15,7 @@ export function Cursor() {
 
   useEffect(() => {
     /* ── build trail DOM ── */
-    const trailEls = Array.from({ length: TRAIL }, (_, i) => {
+    const trailEls = Array.from({ length: TRAIL }, () => {
       const el = document.createElement('div')
       el.className = 'cursor-trail'
       document.body.appendChild(el)

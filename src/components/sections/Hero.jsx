@@ -125,7 +125,7 @@ export function Hero() {
       </div>
 
       <div className="hero-content">
-        <p className="hero-tag">// Software Engineer · Full Stack · AI/ML</p>
+        <p className="hero-tag">{'//'} Software Engineer · Full Stack · AI/ML</p>
 
         <h1 className="hero-name">
           <span className="hero-line" id="name-line-1" />

@@ -13,7 +13,7 @@ export const SITE = {
   linkedin:       'https://www.linkedin.com/in/abhijeet-verma-dev/',
   github:         'https://github.com/abhijeet-builds',
   githubUsername: 'abhijeet-builds',     // ← update when you rename
-  portfolio:      'https://abhijeet-verma.vercel.app',
+  portfolio:      'https://abhijeetbuilds.netlify.app',
   openToWork:     true,
 }
 

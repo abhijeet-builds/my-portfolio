@@ -1,6 +1,6 @@
 # Abhijeet Verma — Portfolio v1.1
 
-> Personal portfolio website built with **React 18 + Vite 5 + Tailwind CSS 3 + Three.js**
+> Personal portfolio website built with **React 18 + Vite 6.4.6 + Tailwind CSS 3 + Three.js**
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
 
@@ -128,19 +128,39 @@ Drop `photo.jpg` in `/public/` then in `About.jsx` replace:
 
 ---
 
-## 🌐 Deploy to Vercel
+## 🌐 Deploy
 
-**Option A — drag & drop:**
-```bash
-npm run build
-# drag ./dist to vercel.com/new
-```
+### Netlify (chatbot enabled)
 
-**Option B — GitHub:**
-1. Push repo to GitHub
-2. Connect on vercel.com → Import
-3. Build command: `npm run build`
-4. Output directory: `dist`
+The chatbot uses the Netlify Function in `netlify/functions/chat.js`.
+
+1. Connect the GitHub repository to Netlify.
+2. Set the build command to `npm run build` and the publish directory to `dist`.
+3. Create an Upstash Redis database and copy its REST URL and REST token.
+4. Add the required server-side environment variables in Netlify:
+   - `GROQ_API_KEY` — secret Groq API key.
+   - `UPSTASH_REDIS_REST_URL` — HTTPS REST URL for the Upstash database.
+   - `UPSTASH_REDIS_REST_TOKEN` — Upstash REST token.
+5. Optionally configure these server-side controls:
+   - `CHAT_GLOBAL_REQUEST_LIMIT` — default `60` requests per `CHAT_GLOBAL_REQUEST_WINDOW_SECONDS` (default `60`; maximum `3600` seconds). This fixed window expires after its first request.
+   - `CHAT_GLOBAL_DAILY_REQUEST_LIMIT` — default `500` requests per UTC day.
+   - `CHAT_MAX_COMPLETION_TOKENS` — default `512`, maximum `2048` tokens per completion.
+   - `CHAT_REDIS_TIMEOUT_MS` — default `2000`, maximum `10000` milliseconds.
+   - `CHAT_UPSTREAM_TIMEOUT_MS` — default `15000`, maximum `60000` milliseconds.
+   - `GROQ_MODEL` — optional server-side model override.
+6. Deploy or redeploy the site so the function receives the variables.
+
+Netlify detects functions in `netlify/functions` and serves the chatbot endpoint used by the frontend.
+The function fails closed if Upstash or Netlify's client-IP header is unavailable. It allows up to 8 requests per client IP in a shared 60-second window and applies the shared global and daily request limits above; Upstash is required for limits to work across function instances. These are usage limits, not a hard monetary spending cap. Configure Groq billing/usage controls separately. Running the function locally requires `netlify dev` with all three required variables configured.
+
+### Vercel (static frontend)
+
+You can also deploy the static frontend to Vercel:
+
+1. Run `npm run build`, or connect the GitHub repository to Vercel.
+2. Set the build command to `npm run build` and the output directory to `dist`.
+
+The chatbot endpoint in this repository is a Netlify Function. Chat will require an equivalent server-side function if the site is hosted on Vercel; do not put the Groq key in frontend code or a `VITE_` variable.
 
 ---
 
@@ -149,7 +169,7 @@ npm run build
 | Tool | Version | Purpose |
 |---|---|---|
 | React | 18.2 | UI framework |
-| Vite | 5.0 | Build tool + dev server |
+| Vite | 6.4.6 | Build tool + dev server |
 | Tailwind CSS | 3.4 | Utility-first styles |
 | Three.js | 0.160 | Warp hero + gravity canvas |
 | Lenis | 1.0 (CDN) | Smooth inertial scroll |
@@ -164,19 +184,24 @@ MIT © Abhijeet Verma
 
 ---
 
-## 🤖 AI Chatbot Setup (Groq & Llama 3 — Free)
+## 🤖 AI Chatbot Setup (Groq & GPT-OSS)
 
-The portfolio includes a floating **AV Assistant** chatbot powered by Meta's Llama 3 model, running on Groq's lightning-fast hardware.
+The floating **AV Assistant** sends requests to `/.netlify/functions/chat`. That server-side function calls Groq's `openai/gpt-oss-20b` model using the `GROQ_API_KEY` environment variable.
 
-### Get your free API key (1 minute)
+The default `openai/gpt-oss-20b` is smaller than the previously used Llama 3.3 70B model. Change it with the server-side `GROQ_MODEL` variable if needed. No live model access is implied by this configuration.
 
-1. Go to [https://console.groq.com/keys](https://console.groq.com/keys)
-2. Sign in with Google or GitHub → Click **"Create API Key"**
-3. Copy the key
+Create a key at [Groq Console](https://console.groq.com/keys) and configure the required Netlify variables described above. Never add the key to frontend code, commit it, or use a `VITE_`-prefixed variable: Vite exposes those variables in the browser bundle.
 
-### Add to project
+The function caps completion output at 512 tokens by default (configurable up to 2048), applies the shared IP limit, and caps global traffic at 60 requests per 60-second window and 500 requests per UTC day by default. Change these with `CHAT_GLOBAL_REQUEST_LIMIT`, `CHAT_GLOBAL_REQUEST_WINDOW_SECONDS`, and `CHAT_GLOBAL_DAILY_REQUEST_LIMIT`. There is no aggregate token accounting; the per-request completion cap and request limits do not guarantee a monetary ceiling.
 
-```bash
-cp .env.example .env
-# Edit .env and paste your key:
-# VITE_GROQ_API_KEY=gsk_your_key_here
+In [Groq Console → Settings → Limits](https://console.groq.com/settings/limits), review your organization's RPM, RPD, and token limits; Groq says these can be customized per project, with higher limits available by subscription or request. Review usage and billing in the console and enable budget or usage alerts if your account offers them. Groq's documented API rate limits regulate throughput and are not a guaranteed spending cap; monitor usage and do not rely on rate limits alone to prevent charges.
+
+For local chatbot development, run `netlify dev` with all required server-side variables available to the function process. Running `npm run dev` alone starts Vite and does not serve Netlify Functions.
+
+### Chatbot tests
+
+`npm test` uses a deterministic Redis EVAL test double that serializes concurrent script executions and validates the three-key Lua command. It does not replace testing against a real Redis deployment. The optional Upstash integration test mocks the Groq call and rewrites all limiter keys into a required test-only namespace plus a unique UUID for each run. Its cleanup guard refuses keys outside that run-specific namespace, including production `portfolio-chat:` keys.
+
+1. Configure an Upstash Redis REST URL and token. A dedicated non-production database is recommended.
+2. Set `CHAT_REDIS_INTEGRATION_URL`, `CHAT_REDIS_INTEGRATION_TOKEN`, and `CHAT_REDIS_INTEGRATION_NAMESPACE`, for example `portfolio-chat-test:staging`. The namespace must match `portfolio-chat-test:<lowercase-label>`; the test appends its own unique run ID.
+3. Run `npm run test:redis`. The integration test is skipped when all three settings are absent and fails before connecting if only partially configured or the namespace is invalid.

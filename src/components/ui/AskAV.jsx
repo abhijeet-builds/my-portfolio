@@ -108,6 +108,10 @@ export function AskAV() {
       })
 
       const data = await res.json()
+      if (!res.ok) {
+        throw new Error(data?.error?.message || data?.error || 'Chat service request failed.')
+      }
+
       const content = data?.choices?.[0]?.message?.content || ""
 
       setMessages((prev) => {
@@ -172,7 +176,7 @@ export function AskAV() {
             </div>
             <div>
               <div className="askav-name">AV Assistant</div>
-              <div className="askav-status">Powered by Llama 3 · Free</div>
+              <div className="askav-status">Powered by GPT-OSS · Groq</div>
             </div>
           </div>
           <button className="askav-close" onClick={handleClose} aria-label="Close chat">
