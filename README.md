@@ -109,10 +109,11 @@ npm run preview # preview production build
 | `SITE` | Name, email, LinkedIn, GitHub username, location |
 | `CURRENTLY_LEARNING` | ⚡ Badge items — update whenever you level up |
 | `TYPED_PHRASES` | Hero typewriter cycling phrases |
-| `EXPERIENCE` | Timeline items and bullets |
+| `EXPERIENCE` | Employment progression, education, and bullets |
 | `SKILLS` | Skill group tags |
-| `GRAVITY_SKILLS` | 20 particles in the Three.js gravity canvas |
-| `PROJECTS` | Project cards, stack, links, impact bullets |
+| `GRAVITY_SKILLS` | 15 particles in the Three.js gravity canvas |
+| `PROJECTS` | Evidence-grounded full-stack case studies, stack, links, and engineering highlights |
+| `FRONTEND_EXPERIMENTS` | Clearly labeled frontend recreations and interaction studies |
 | `CERTIFICATIONS` | Cert cards with issuer, date, color |
 
 ### Update GitHub username

@@ -19,7 +19,7 @@ function BentoBox({ children, className = '', style = {} }) {
 
 /**
  * About
- * Bento grid layout — photo · name · bio · open-to-work · stats · resume CTA
+ * Bento grid layout — photo · name · bio · open-to-work · stats · LinkedIn CTA
  * (7 Certs and 10+ Projects cards intentionally removed per design decision)
  */
 export function About() {
@@ -44,15 +44,17 @@ export function About() {
         {/* Name */}
         <BentoBox className="b-name">
           <h3>ABHIJEET<br /><span>VERMA</span></h3>
-          <p>Software Engineer · Full Stack · AI/ML · {SITE.location}</p>
+          <p>Software Engineer · Full Stack · AI Systems · {SITE.location}</p>
         </BentoBox>
 
         {/* Bio */}
         <BentoBox className="b-bio">
           <p>
-            Building production-grade banking platforms at <strong>LTIMindtree</strong> using{' '}
-            <strong>React + Java + Spring Boot</strong>. CS graduate with AI &amp; ML specialization.
-            Open to SDE / Full Stack roles at high-scale product companies.
+            Building production React features for an enterprise banking onboarding platform at{' '}
+            <strong>LTIMindtree</strong>, integrating frontend workflows with{' '}
+            <strong>Java and Spring Boot APIs</strong>. Outside work, I build AI/LLM systems and
+            interaction-focused frontend studies. B.Tech in Computer Science &amp; Engineering,
+            with an AI &amp; ML specialization.
           </p>
         </BentoBox>
 
@@ -60,18 +62,18 @@ export function About() {
         <BentoBox className="b-status">
           <div className="b-status-dot" aria-hidden="true" />
           <h4>OPEN TO WORK</h4>
-          <p>SDE · Full Stack · Backend<br />Remote · Pune · Bangalore</p>
+          <p>Software Engineering<br />Full Stack · AI Systems</p>
         </BentoBox>
 
         {/* Stats */}
-        <BentoBox className="b-stat"><div className="n">1+</div><div className="l">Years Exp</div></BentoBox>
-        <BentoBox className="b-stat"><div className="n">25%</div><div className="l">Load Time ↓</div></BentoBox>
-        <BentoBox className="b-stat"><div className="n">30%</div><div className="l">Tickets ↓</div></BentoBox>
+        <BentoBox className="b-stat"><div className="n">3</div><div className="l">Roles at LTIMindtree</div></BentoBox>
+        <BentoBox className="b-stat"><div className="n">~25%</div><div className="l">Page Load ↓</div></BentoBox>
+        <BentoBox className="b-stat"><div className="n">~30%</div><div className="l">Support Tickets ↓</div></BentoBox>
 
         {/* CTA */}
         <BentoBox className="b-cta">
           <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="b-cta-link">
-            VIEW RESUME ↗
+            LINKEDIN PROFILE ↗
           </a>
         </BentoBox>
 

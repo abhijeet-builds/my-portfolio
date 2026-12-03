@@ -4,7 +4,7 @@ import { CURRENTLY_LEARNING } from '@lib/constants'
 /**
  * CurrentlyLearning
  * Animated badge that cycles through items in CURRENTLY_LEARNING.
- * ⚡ Currently learning: System Design · Microservices · AWS
+ * ⚡ Currently learning: System Design · LLM Systems
  * Update the array in constants.js whenever you level up.
  */
 export function CurrentlyLearning() {
