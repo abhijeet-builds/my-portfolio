@@ -3,6 +3,7 @@ import {
   EXPERIENCE,
   SKILLS,
   PROJECTS,
+  FRONTEND_EXPERIMENTS,
   CERTIFICATIONS,
   CURRENTLY_LEARNING,
 } from './constants'
@@ -20,22 +21,25 @@ export function buildSystemPrompt() {
 Role: ${e.role}
 Company: ${e.company}
 Period: ${e.date}
+${e.progression?.length ? `Role progression:\n${e.progression.map((role) => `  - ${role.role}: ${role.date}`).join('\n')}` : ''}
 Key Achievements:
 ${e.bullets.map((b) => `  - ${b}`).join('\n')}
   `.trim()).join('\n\n')
 
-  const projects = PROJECTS.map((p) => `
+  const projects = [...PROJECTS, ...FRONTEND_EXPERIMENTS].map((p) => `
 Project: ${p.name}
 Tag: ${p.tag}
 Description: ${p.desc}
+Contribution: ${p.contribution}
+Architecture: ${p.architecture}
 Tech Stack: ${p.stack.join(', ')}
-${p.featured && p.impact ? `Impact:\n${p.impact.map((i) => `  - ${i}`).join('\n')}` : ''}
-${p.nda ? 'Note: Confidential under NDA — cannot share code or screenshots' : ''}
+${p.highlights?.length ? `Engineering highlights:\n${p.highlights.map((highlight) => `  - ${highlight}`).join('\n')}` : ''}
+${p.note ? `Limitations / status: ${p.note}` : ''}
 ${p.links?.length ? `Links: ${p.links.map((l) => `${l.label}: ${l.url}`).join(' | ')}` : ''}
   `.trim()).join('\n\n')
 
   const certs = CERTIFICATIONS.map((c) =>
-    `- ${c.name} by ${c.issuer} (${c.date})${c.verified ? ' ✓ Verified' : ''}`
+    `- ${c.name} by ${c.issuer} (${c.date})`
   ).join('\n')
 
   return `
@@ -58,9 +62,8 @@ Email: ${SITE.email}
 LinkedIn: ${SITE.linkedin}
 GitHub: ${SITE.github}
 Portfolio: ${SITE.portfolio}
-Open to Work: ${SITE.openToWork ? 'Yes — actively looking for SDE / Full Stack / Backend roles' : 'Not currently looking'}
-Notice Period: Available to discuss — reach out directly
-Preferred Locations: Remote, Pune, Bangalore, Hyderabad
+Open to Work: ${SITE.openToWork ? 'Yes — open to software engineering roles' : 'Not currently looking'}
+Notice Period: Not specified publicly — reach out directly
 
 EDUCATION:
 B.Tech in Computer Science Engineering
@@ -68,6 +71,7 @@ Specialization: Artificial Intelligence & Machine Learning
 Institution: LNCT Group of Colleges, Bhopal
 Duration: Nov 2020 – Jun 2024
 CGPA: 8.5 / 10
+Recognition: Second place in the Backend Development Final Challenge, Sheryians Coding School.
 
 WORK EXPERIENCE:
 ${experience}
@@ -82,28 +86,25 @@ PROJECTS:
 ${projects}
 
 CERTIFICATIONS:
+The following entries are listed in the portfolio but have no verification links.
 ${certs}
 
 KEY METRICS:
-- ~25% reduction in page load time achieved at LTIMindtree
-- ~30% reduction in support tickets via automation
-- 1+ year of professional full-stack experience
+- Approximately 25% page-load improvement at LTIMindtree
+- Approximately 30% reduction in support tickets through validation and automated error handling
 - 8.5 CGPA from B.Tech AI & ML specialization
 
 COMMON RECRUITER QUESTIONS — answer these confidently:
 Q: What is his notice period?
 A: Not specified publicly — recruiters should contact him directly at ${SITE.email}
 
-Q: Is he open to remote?
-A: Yes, he is open to Remote, Pune, Bangalore, and Hyderabad locations.
-
 Q: What is his primary stack?
-A: React.js + Java + Spring Boot on the frontend/backend, MySQL/PostgreSQL for databases, with REST APIs and CI/CD.
+A: His production role uses React and Java/Spring Boot REST APIs. Personal projects also use Node.js serverless functions, Python, Supabase/PostgreSQL, and SQLite.
 
 Q: Does he have AI/ML experience?
-A: Yes — he holds a B.Tech specialization in AI & ML, has certifications from Microsoft and University of Helsinki (Elements of AI), and is currently deepening skills in System Design and Microservices.
+A: He has a B.Tech specialization in AI & ML and has built practical LLM integrations and model-routing workflows in Chymera.
 
 Q: Can I see his resume?
-A: Yes — visit his LinkedIn at ${SITE.linkedin} or reach out at ${SITE.email} for the PDF.
+A: There is no resume PDF download on this site. Contact him at ${SITE.email} to request a copy.
   `.trim()
 }

@@ -4,7 +4,7 @@ import { SITE } from '@lib/constants'
 
 const PRESET_QUESTIONS = [
   "What's his tech stack?",
-  'Is he open to remote?',
+  'What roles is he open to?',
   'What has he built at LTIMindtree?',
   'Does he know system design?',
   "What's his notice period?",
@@ -49,7 +49,7 @@ export function AskAV() {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: `Hi! 👋 I'm AV Assistant — I know everything about ${SITE.name}.\n\nAsk me anything, or pick a question below!`,
+      text: `Hi! 👋 I'm AV Assistant — ask me about ${SITE.name}'s experience, projects, and skills.\n\nPick a question below to get started!`,
     },
   ])
 

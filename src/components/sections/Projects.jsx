@@ -1,4 +1,4 @@
-import { PROJECTS } from '@lib/constants'
+import { FRONTEND_EXPERIMENTS, PROJECTS } from '@lib/constants'
 import { useCardTilt } from '@hooks/useCardTilt'
 import { useEffect } from 'react'
 
@@ -12,7 +12,6 @@ const ExtIcon = () => (
 function ProjectCard({ project, delay = 0 }) {
   const { ref, onMouseMove, onMouseLeave } = useCardTilt()
 
-  // inject TR + BL bracket spans
   useEffect(() => {
     const card = ref.current
     if (!card) return
@@ -24,67 +23,81 @@ function ProjectCard({ project, delay = 0 }) {
     })
   }, [ref])
 
-  if (project.featured) {
-    return (
-      <div
-        ref={ref}
-        className="bracket-card project-card featured reveal"
-        style={{ transitionDelay: `${delay}s`, transformStyle: 'preserve-3d' }}
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
-      >
-        <div>
-          <div className="project-number">{project.number}</div>
-          <div className="project-tag">{project.tag}</div>
-          <div className="project-name">{project.name}</div>
-          <p className="project-desc">{project.desc}</p>
-          <div className="project-stack">
-            {project.stack.map((s) => <span key={s} className="stack-pill">{s}</span>)}
-          </div>
-          {project.nda && <div className="project-links"><span className="proj-nda">⚠ Confidential per NDA</span></div>}
-        </div>
-        <div className="project-impact">
-          <div className="impact-title">Impact</div>
-          {project.impact.map((item, i) => <div key={i} className="impact-item">{item}</div>)}
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div
+    <article
       ref={ref}
-      className="bracket-card project-card reveal"
+      className={`bracket-card project-card${project.featured ? ' featured' : ''} reveal`}
       style={{ transitionDelay: `${delay}s`, transformStyle: 'preserve-3d' }}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
     >
-      <div className="project-number">{project.number}</div>
-      <div className="project-tag">{project.tag}</div>
-      <div className="project-name">{project.name}</div>
-      <p className="project-desc">{project.desc}</p>
-      <div className="project-stack">
-        {project.stack.map((s) => <span key={s} className="stack-pill">{s}</span>)}
+      <div className="project-main">
+        <div className="project-number">{project.number}</div>
+        <div className="project-tag">{project.tag}</div>
+        <h3 className="project-name">{project.name}</h3>
+        <p className="project-desc">{project.desc}</p>
+        {project.contribution && (
+          <p className="project-contribution">
+            <span>Contribution</span>
+            {project.contribution}
+          </p>
+        )}
+        {project.architecture && (
+          <p className="project-architecture">
+            <span>Architecture</span>
+            {project.architecture}
+          </p>
+        )}
+        <div className="project-stack">
+          {project.stack.map((item) => <span key={item} className="stack-pill">{item}</span>)}
+        </div>
+        {project.links?.length > 0 && (
+          <div className="project-links">
+            {project.links.map((link) => (
+              <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="proj-link">
+                {link.label.startsWith('GitHub') || link.label.startsWith('Source')
+                  ? <GitHubIcon />
+                  : <ExtIcon />}
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+        {project.note && <p className="project-note">{project.note}</p>}
       </div>
-      <div className="project-links">
-        {project.links.map((l) => (
-          <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="proj-link">
-            {l.label === 'GitHub' ? <GitHubIcon /> : <ExtIcon />} {l.label}
-          </a>
-        ))}
-      </div>
-    </div>
+      {project.highlights?.length > 0 && (
+        <div className="project-impact">
+          <div className="impact-title">Engineering highlights</div>
+          {project.highlights.map((highlight) => (
+            <div key={highlight} className="impact-item">{highlight}</div>
+          ))}
+        </div>
+      )}
+    </article>
   )
 }
 
-/** Projects — 2-col grid, featured card spans full width */
+/** Separate full-stack case studies from frontend recreations and interaction studies. */
 export function Projects() {
   return (
     <section id="projects">
       <p className="section-label reveal">Work</p>
       <h2 className="section-title reveal">PROJECTS</h2>
-      <div className="projects-grid">
-        {PROJECTS.map((p, i) => <ProjectCard key={p.id} project={p} delay={i * 0.08} />)}
+      <div className="project-group">
+        <h3 className="project-group-title reveal">Products &amp; Systems</h3>
+        <div className="projects-grid">
+          {PROJECTS.map((project, index) => (
+            <ProjectCard key={project.id} project={project} delay={index * 0.08} />
+          ))}
+        </div>
+      </div>
+      <div className="project-group">
+        <h3 className="project-group-title reveal">Frontend Studies &amp; Recreations</h3>
+        <div className="projects-grid">
+          {FRONTEND_EXPERIMENTS.map((project, index) => (
+            <ProjectCard key={project.id} project={project} delay={index * 0.08} />
+          ))}
+        </div>
       </div>
     </section>
   )

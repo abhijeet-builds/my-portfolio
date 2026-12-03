@@ -175,6 +175,16 @@ export function Experience() {
               <div className="timeline-date">{item.date}</div>
               <div className="timeline-role">{item.role}</div>
               <div className="timeline-company">{item.company}</div>
+              {item.progression && (
+                <ol className="timeline-progression" aria-label="Role progression at LTIMindtree">
+                  {item.progression.map((role) => (
+                    <li key={role.role}>
+                      <span className="timeline-progression-role">{role.role}</span>
+                      <span className="timeline-progression-date">{role.date}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
               <ul className="timeline-bullets">
                 {item.bullets.map((b, j) => <li key={j}>{b}</li>)}
               </ul>
