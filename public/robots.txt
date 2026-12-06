@@ -1,4 +1,58 @@
 User-agent: *
 Allow: /
+Disallow: /__av-internal-index/
+
+# ── AI training crawlers (block) ──────────────────────────────────────────
+# These build training datasets for foundation models. Blocking them does NOT
+# remove you from AI search answers or stop someone from asking an AI
+# assistant to look at this exact URL — see the search/user-agent bots below.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+# ── AI search-index + user-initiated fetch bots (explicitly allowed) ─────
+# These are how a recruiter's "hey ChatGPT/Claude/Perplexity, tell me about
+# this portfolio" actually reaches your site. Blocking them would block
+# exactly the discoverability you want for a job-search portfolio, so they
+# are explicitly allowed here even though the wildcard rule above already
+# covers them — spelled out so nobody "cleans up" this file later and
+# accidentally disallows them by assuming every AI bot should be blocked.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
 
 Sitemap: https://abhijeetbuilds.netlify.app/sitemap.xml

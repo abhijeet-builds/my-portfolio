@@ -55,6 +55,18 @@ body  {
   transition: background .4s, color .4s;
 }
 a       { text-decoration: none; color: inherit; }
+
+/* Scraper trap link — invisible and unreachable for real visitors (clip, not display:none,
+   so it still appears in a raw HTML/DOM scrape). See /SCRAPER_TRAP.md. */
+.trap-link {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap !important;
+  left: -9999px !important; top: -9999px !important;
+}
+
 ul      { list-style: none; }
 button  { border: none; background: transparent; cursor: none; }
 ::-webkit-scrollbar       { width: 3px; }
@@ -614,6 +626,8 @@ section { padding: 8rem 4rem; position: relative; }
 .site-footer     { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--black); transition: background .4s; }
 .footer-text     { font-family: 'DM Mono', monospace; font-size: .7rem; color: var(--gray); letter-spacing: .1em; }
 .footer-text span { color: var(--blue); }
+.footer-text a    { color: var(--blue); }
+.footer-text a:hover { text-decoration: underline; }
 
 /* ═══════════════════════════════════════
    KEYFRAMES

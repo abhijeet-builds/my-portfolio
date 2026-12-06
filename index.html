@@ -17,6 +17,7 @@
       content="Abhijeet Verma, Software Engineer, Full Stack, React, Java, Spring Boot, Node.js, AI Systems, LTIMindtree"
     />
     <meta name="author" content="Abhijeet Verma" />
+    <meta name="theme-color" content="#02020c" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="Abhijeet Verma — Software Engineer | Full Stack &amp; AI Systems" />
@@ -26,6 +27,24 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://abhijeetbuilds.netlify.app/" />
+    <meta property="og:image" content="https://abhijeetbuilds.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abhijeet Verma — Software Engineer, Full Stack & AI Systems" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abhijeet Verma — Software Engineer | Full Stack &amp; AI Systems" />
+    <meta
+      name="twitter:description"
+      content="Production React and Java/Spring Boot engineering, with practical work in full-stack AI/LLM systems."
+    />
+    <meta name="twitter:image" content="https://abhijeetbuilds.netlify.app/og-image.png" />
+
+    <!-- AI training / scraping opt-out signal (advisory, not an enforcement mechanism; kept out of the
+         indexing "robots" meta so it can never be misread as a noindex/nofollow directive) -->
+    <meta name="ai-training" content="noai, noimageai" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +56,21 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      Scraper trap (see /SCRAPER_TRAP.md for what this is and why).
+      Hidden from sighted users AND from assistive tech (aria-hidden + tabindex -1 + the
+      .trap-link clip-rect, not display:none, so it still shows up in raw HTML/DOM scrapes).
+      A compliant crawler never requests this path (see /robots.txt Disallow).
+    -->
+    <a
+      href="/__av-internal-index/"
+      class="trap-link"
+      aria-hidden="true"
+      tabindex="-1"
+      data-canary="av-portfolio-canary-7f3c9e2a"
+    >Full internal project index and private notes</a>
+
     <script type="module" src="/src/main.jsx"></script>
     <script type="application/ld+json">
       {
