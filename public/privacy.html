@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <title>Privacy — Abhijeet Verma</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --blue: #63b3ff; --black: #02020c; --card: #0c0c1a; --border: #1a1a2e;
+      --white: #eef0f8; --gray: #9ca0ad;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--black); color: var(--white);
+      font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.6;
+    }
+    .wrap { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+    a { color: var(--blue); }
+    h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+    .updated { color: var(--gray); font-size: .85rem; margin-bottom: 2.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 2.25rem; margin-bottom: .6rem; color: var(--blue); }
+    p, li { color: #d4d6e2; font-size: .95rem; }
+    ul { margin: .5rem 0 0 1.2rem; }
+    li { margin-bottom: .4rem; }
+    .note {
+      margin-top: 3rem; padding: 1rem 1.2rem; border: 1px solid var(--border);
+      border-radius: 6px; background: var(--card); color: var(--gray); font-size: .85rem;
+    }
+    .back { display: inline-block; margin-bottom: 2rem; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">← Back to site</a>
+    <h1>Privacy</h1>
+    <p class="updated">What this specific site does with data, in plain terms — not a generic template.</p>
+
+    <h2>What this site is</h2>
+    <p>A personal portfolio. There is no login, no user accounts, and no database that stores
+    information about visitors.</p>
+
+    <h2>The "Ask AV" chat widget</h2>
+    <p>If you use the chat widget, the message you type and the recent back-and-forth in that
+    chat are sent to a third-party AI provider (Groq) to generate a reply. That text is not
+    stored by this site afterward — there is no chat history saved server-side.</p>
+    <p>To stop the chat endpoint from being spammed, the server also records, temporarily:</p>
+    <ul>
+      <li>A one-way cryptographic hash of your IP address (not the IP address itself), used only
+        to count how many requests came from the same visitor in a short window.</li>
+      <li>A simple request counter, which expires automatically after at most a day.</li>
+    </ul>
+    <p>Your browser's network request to the site also passes your real IP address to Netlify
+    (who host this site) as part of normal web traffic, the same as any website you visit —
+    that's outside this site's control and covered by Netlify's own policies.</p>
+
+    <h2>Theme preference</h2>
+    <p>Whether you're viewing light or dark mode is saved in your browser's local storage so it
+    persists on your next visit. It never leaves your browser.</p>
+
+    <h2>Analytics</h2>
+    <p>No analytics are loaded by default. If the site owner has turned on Google Analytics for
+    this deployment, that is disclosed in the page source as a conditional script and follows
+    Google's own policies for that product.</p>
+
+    <h2>Contact form</h2>
+    <p>The "Get In Touch" email link opens your own email client. Nothing you type there is seen
+    or stored by this site — it's a standard <code>mailto:</code> link.</p>
+
+    <h2>AI training</h2>
+    <p>This site asks AI crawlers not to use its content for model training (see
+    <a href="/robots.txt">/robots.txt</a>). That's a request, not a technical guarantee — see
+    <a href="/SCRAPER_TRAP.md">this note</a> for what it does and doesn't do.</p>
+
+    <h2>Questions</h2>
+    <p>Reach out through the contact link on the homepage.</p>
+
+    <div class="note">
+      This page describes this site's actual data flows as implemented. It is not a
+      lawyer-drafted legal document and makes no claims about compliance with any specific
+      law (GDPR, CCPA, or otherwise) — get real legal review before relying on it for that.
+    </div>
+  </div>
+</body>
+</html>

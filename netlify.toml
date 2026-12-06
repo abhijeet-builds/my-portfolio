@@ -1,0 +1,30 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Hidden trap link in index.html points at this path; map it to the decoy function.
+# Real visitors never generate this request (see /SCRAPER_TRAP.md).
+[[redirects]]
+  from = "/__av-internal-index/"
+  to = "/.netlify/functions/av-internal-index"
+  status = 200
+  force = true
+
+# Security headers — none of these existed before. Scoped to be safe for this app:
+# no inline-script allowance beyond what the build already needs, frames disallowed
+# entirely (the site never embeds itself or is meant to be embedded).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# The trap response already sets its own X-Robots-Tag, but set it here too so it applies
+# even if the function is ever swapped for a static file at the same path.
+[[headers]]
+  for = "/__av-internal-index/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
